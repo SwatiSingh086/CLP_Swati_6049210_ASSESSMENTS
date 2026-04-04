@@ -1,0 +1,20 @@
+<table>
+    <tr>
+        <th>ID</th><th>Name</th><th>Salary</th><th>DOJ</th><th>Dept</th><th>Action</th>
+    </tr>
+
+    <tr th:each="emp : ${list}">
+        <td th:text="${emp.empId}"></td>
+        <td th:text="${emp.empName}"></td>
+        <td th:text="${emp.empSal}"></td>
+        <td th:text="${emp.empDoj}"></td>
+        <td th:text="${emp.deptName}"></td>
+
+        <td>
+            <a th:href="@{/edit/{id}(id=${emp.empId})}">Edit</a>
+            <a th:href="@{/delete/{id}(id=${emp.empId})}">Delete</a>
+        </td>
+    </tr>
+</table>
+
+<p th:text="${msg}"></p>
